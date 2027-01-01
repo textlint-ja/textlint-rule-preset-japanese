@@ -457,7 +457,7 @@
   resolved "https://registry.yarnpkg.com/@textlint/module-interop/-/module-interop-15.8.0.tgz#e0ec3f44ccb05de9c5d1d759453742221141bb57"
   integrity sha512-rt+OR1WYGoLOY8HkA/aBPrqufF6yUUEsKEAh7XohTsT3lp9IyZFT6zOIbjul9P4FAzsmSPkcrYjVx3Bz/IUfkg==
 
-"@textlint/module-interop@16.2.6", "@textlint/module-interop@^16.1.2":
+"@textlint/module-interop@16.2.6", "@textlint/module-interop@^16.2.6":
   version "16.2.6"
   resolved "https://registry.yarnpkg.com/@textlint/module-interop/-/module-interop-16.2.6.tgz#b676793255c92536ca37aea24cccf351a2f070be"
   integrity sha512-0MVtz4qC8MpTrqEM5hbMtHZ8+cc5g0BUH7I4tRpiV+xnikteo55kYegH5e6h0uw6UB9+/iuLVZi/Vx4NlwQjEA==
@@ -3193,7 +3193,7 @@ textlint-rule-no-zero-width-spaces@^1.0.2:
   version "10.1.0"
   dependencies:
     "@textlint-rule/textlint-rule-no-invalid-control-character" "^3.0.0"
-    "@textlint/module-interop" "^16.1.2"
+    "@textlint/module-interop" "^16.2.6"
     textlint-rule-max-ten "^5.0.1"
     textlint-rule-no-double-negative-ja "^2.0.2"
     textlint-rule-no-doubled-conjunction "^3.0.2"
@@ -3226,7 +3226,7 @@ textlint-util-to-string@^3.3.4, textlint-util-to-string@^3.3.5:
     structured-source "^4.0.0"
     unified "^8.4.0"
 
-textlint@^16.1.1:
+textlint@^16.2.6:
   version "16.2.6"
   resolved "https://registry.yarnpkg.com/textlint/-/textlint-16.2.6.tgz#1af67ae3eb61db62ecff4d8650ee31e8f661dedc"
   integrity sha512-ePMvinT1CT8IEVNotYrOcVO8BcxK5SiY9N2FoxjgHPk5DoQ9KlcCYLlO5mvyF3fowIq7ETfcDiCk0ALdV6W6Kg==

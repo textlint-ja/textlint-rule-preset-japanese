@@ -17,7 +17,7 @@
   resolved "https://registry.yarnpkg.com/@textlint/ast-node-types/-/ast-node-types-16.2.6.tgz#17cf6b47d4ad4d0ce11d19d30d2970f22d957fd0"
   integrity sha512-hc7mUOYiUlV+a3okHoogZXkGxNdCzL65q240T1aZcpwCEkLAvc3AkWcpYsdMT4m7MoxJ/I/WWvMQ0unAKfqHWg==
 
-"@textlint/module-interop@^16.1.2":
+"@textlint/module-interop@^16.2.6":
   version "16.2.6"
   resolved "https://registry.yarnpkg.com/@textlint/module-interop/-/module-interop-16.2.6.tgz#b676793255c92536ca37aea24cccf351a2f070be"
   integrity sha512-0MVtz4qC8MpTrqEM5hbMtHZ8+cc5g0BUH7I4tRpiV+xnikteo55kYegH5e6h0uw6UB9+/iuLVZi/Vx4NlwQjEA==
