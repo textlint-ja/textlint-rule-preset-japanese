@@ -74,97 +74,97 @@ var re = [
   { n: "letterSpacing", v: "inherit" },
   { n: "wordSpacing", v: "inherit" },
   { n: "tabSize", v: "inherit" }
-], Te = typeof window < "u", We = Te && globalThis.mozInnerScreenX != null, D = globalThis.getComputedStyle ? globalThis.getComputedStyle : function(i) {
+], Ee = typeof window < "u", We = Ee && globalThis.mozInnerScreenX != null, j = globalThis.getComputedStyle ? globalThis.getComputedStyle : function(i) {
   return i.currentStyle;
 }, $;
 function Oe(i) {
-  var e = i && i.id || "input-textarea-caret-position-mirror-div", n = i && i.debug || !1, t = n || i && i.reuse || !1, o;
-  return t && (o = document.getElementById(e)), o || (o = document.createElement("div"), o.id = e, document.body.appendChild(o), $ = void 0), o;
+  var e = i && i.id || "input-textarea-caret-position-mirror-div", n = i && i.debug || !1, t = n || i && i.reuse || !1, r;
+  return t && (r = document.getElementById(e)), r || (r = document.createElement("div"), r.id = e, document.body.appendChild(r), $ = void 0), r;
 }
 function ze() {
   var i = document.createElement("span"), e = i.style;
   e.position = "absolute", e.visibility = "hidden", e.fontSize = "100px", document.body.appendChild(i);
-  var n = parseFloat(D(i).getPropertyValue("font-size"));
+  var n = parseFloat(j(i).getPropertyValue("font-size"));
   return i.parentNode !== null && i.parentNode.removeChild(i), isFinite(n) ? n / 100 : 1;
 }
 function De(i, e, n, t) {
-  var o = t && t.debug || !1, s = o || t && t.reuse || !1;
+  var r = t && t.debug || !1, s = r || t && t.reuse || !1;
   if (s) {
-    var d = t && t.forceUpdateStyle || !1;
-    !d && t && !t.reuse && (d = !0);
+    var l = t && t.forceUpdateStyle || !1;
+    !l && t && !t.reuse && (l = !0);
     var c;
-    if (d ? c = !1 : c = t && t.guessIfUpdateStyle || !1, c && (typeof c == "function" && !c(n) || $ === i.tagName))
+    if (l ? c = !1 : c = t && t.guessIfUpdateStyle || !1, c && (typeof c == "function" && !c(n) || $ === i.tagName))
       return;
     $ = i.tagName;
   } else
     $ = void 0;
-  var a = n.style, u = D(i), p = i.nodeName === "INPUT";
-  a.whiteSpace = "pre-wrap", p ? (!t || !t.allowInputWrap) && (a.wordWrap = "normal") : a.wordWrap = "break-word", a.position = "absolute", o || (a.visibility = "hidden"), t && t.fontZoom === !0 && (t.fontZoom = 1 / ze());
-  var r = t && t.additionalStyles ? re.concat(t.additionalStyles) : re;
-  r.forEach(function(l) {
-    if (p && l === "lineHeight") {
-      var f = u;
-      if (u.lineHeight === "normal" && (a.lineHeight = "1em", a.height = u.height, f = D(n)), u.boxSizing === "border-box") {
-        var h = parseInt(u.height), g = parseInt(u.paddingTop) + parseInt(u.paddingBottom) + parseInt(u.borderTopWidth) + parseInt(u.borderBottomWidth), v = g + parseInt(f.lineHeight);
-        h > v ? a.lineHeight = h - g + "px" : h === v ? a.lineHeight = f.lineHeight : a.lineHeight = 0;
+  var a = n.style, u = j(i), p = i.nodeName === "INPUT";
+  a.whiteSpace = "pre-wrap", p ? (!t || !t.allowInputWrap) && (a.wordWrap = "normal") : a.wordWrap = "break-word", a.position = "absolute", r || (a.visibility = "hidden"), t && t.fontZoom === !0 && (t.fontZoom = 1 / ze());
+  var o = t && t.additionalStyles ? re.concat(t.additionalStyles) : re;
+  o.forEach(function(d) {
+    if (p && d === "lineHeight") {
+      var h = u;
+      if (u.lineHeight === "normal" && (a.lineHeight = "1em", a.height = u.height, h = j(n)), u.boxSizing === "border-box") {
+        var g = parseInt(u.height), x = parseInt(u.paddingTop) + parseInt(u.paddingBottom) + parseInt(u.borderTopWidth) + parseInt(u.borderBottomWidth), f = x + parseInt(h.lineHeight);
+        g > f ? a.lineHeight = g - x + "px" : g === f ? a.lineHeight = h.lineHeight : a.lineHeight = 0;
       } else {
-        var x, m, C = 0;
-        isFinite(parseFloat(f.lineHeight)) && isFinite(x = parseFloat(u.height)) ? (["borderTop", "borderBottom", "paddingTop", "paddingBottom", "marginTop", "marginBottom"].forEach(
-          function(b) {
-            m = parseFloat(u[b]), isFinite(m) && (C += m);
+        var v, m, C = 0;
+        isFinite(parseFloat(h.lineHeight)) && isFinite(v = parseFloat(u.height)) ? (["borderTop", "borderBottom", "paddingTop", "paddingBottom", "marginTop", "marginBottom"].forEach(
+          function(F) {
+            m = parseFloat(u[F]), isFinite(m) && (C += m);
           }
-        ), C === 0 ? a.lineHeight = u.height : (m = Math.max(x - C, 0), a.lineHeight = (m > 0 ? m : x) + "px")) : a[l] = f[l];
+        ), C === 0 ? a.lineHeight = u.height : (m = Math.max(v - C, 0), a.lineHeight = (m > 0 ? m : v) + "px")) : a[d] = h[d];
       }
-    } else if (t && typeof t.fontZoom == "number" && (l === "fontSize" || l === "lineHeight")) {
-      var w;
-      isFinite(w = parseFloat(u[l])) ? a[l] = w * t.fontZoom + "px" : a[l] = u[l];
+    } else if (t && typeof t.fontZoom == "number" && (d === "fontSize" || d === "lineHeight")) {
+      var b;
+      isFinite(b = parseFloat(u[d])) ? a[d] = b * t.fontZoom + "px" : a[d] = u[d];
     } else
-      a[l] = u[l];
+      a[d] = u[d];
   }), We && i.scrollHeight > parseInt(u.height) && (a.overflowY = "scroll");
 }
 function je() {
   $ = void 0;
 }
-function oe(i, e) {
+function se(i, e) {
   return e && e.text ? typeof e.text == "function" ? e.text(i, e) : e.text : i.value;
 }
 const qe = () => {
   let i = "", e = null;
   return (n) => {
     const t = n.value;
-    return i === t || (i = t, e = D(n)), e;
+    return i === t || (i = t, e = j(n)), e;
   };
 }, Ze = qe();
 function Ue(i, e, n, t) {
   i.scrollLeft && (n.scrollLeft = i.scrollLeft), i.scrollTop && (n.scrollTop = i.scrollTop), i.dir && (n.dir = i.dir), t && t.additionalAttributes && t.additionalAttributes.forEach(function(u) {
     n[u] = i[u];
   });
-  var o = Ze(i), s = i.nodeName === "INPUT";
-  n.textContent = oe(i, t).substring(0, e), s && (!t || !t.allowInputWrap) && (n.textContent = n.textContent.replace(/\s/g, " "));
-  var d = document.createElement("span");
-  if (d.textContent = oe(i, t).substring(e) || ".", t.fauxId && (d.id = t.fauxId), t.forceClearFauxStyle) {
-    var c = d.style;
+  var r = Ze(i), s = i.nodeName === "INPUT";
+  n.textContent = se(i, t).substring(0, e), s && (!t || !t.allowInputWrap) && (n.textContent = n.textContent.replace(/\s/g, " "));
+  var l = document.createElement("span");
+  if (l.textContent = se(i, t).substring(e) || ".", t.fauxId && (l.id = t.fauxId), t.forceClearFauxStyle) {
+    var c = l.style;
     Re.forEach(function(u) {
       c[u.n] = u.v;
     });
   }
-  n.appendChild(d);
+  n.appendChild(l);
   var a = {
-    top: d.offsetTop + parseInt(o.borderTopWidth),
-    left: d.offsetLeft + parseInt(o.borderLeftWidth),
-    height: parseInt(o.lineHeight)
+    top: l.offsetTop + parseInt(r.borderTopWidth),
+    left: l.offsetLeft + parseInt(r.borderLeftWidth),
+    height: parseInt(r.lineHeight)
   };
-  return t && t.returnHeight && (a.height = d.offsetHeight), a;
+  return t && t.returnHeight && (a.height = l.offsetHeight), a;
 }
-function se(i, e, n) {
-  if (!Te)
+function ae(i, e, n) {
+  if (!Ee)
     throw new Error("textarea-caret-position#getCaretCoordinates should only be called in a browser");
-  var t = n && n.debug || !1, o = t || n && n.reuse || !1, s = Oe(n);
+  var t = n && n.debug || !1, r = t || n && n.reuse || !1, s = Oe(n);
   De(i, e, s, n);
-  var d = Ue(i, e, s, n);
-  t && (s.style.backgroundColor = "#aaa", d._div = s);
+  var l = Ue(i, e, s, n);
+  t && (s.style.backgroundColor = "#aaa", l._div = s);
   var c = n && n.returnDiv;
-  return !o && !c ? (je(), document.body.removeChild(s)) : c && (d._div = s), d;
+  return !r && !c ? (je(), document.body.removeChild(s)) : c && (l._div = s), l;
 }
 /**
  * @license
@@ -193,7 +193,7 @@ const Xe = /* @__PURE__ */ new WeakMap(), R = (i) => typeof i == "function" && X
  * subject to an additional IP rights grant found at
  * http://polymer.github.io/PATENTS.txt
  */
-const ae = typeof window < "u" && window.customElements != null && window.customElements.polyfillWrapFlushCallback !== void 0, Ie = (i, e, n = null) => {
+const le = typeof window < "u" && window.customElements != null && window.customElements.polyfillWrapFlushCallback !== void 0, Ie = (i, e, n = null) => {
   for (; e !== n; ) {
     const t = e.nextSibling;
     i.removeChild(e), e = t;
@@ -212,7 +212,7 @@ const ae = typeof window < "u" && window.customElements != null && window.custom
  * subject to an additional IP rights grant found at
  * http://polymer.github.io/PATENTS.txt
  */
-const S = {}, le = {};
+const M = {}, de = {};
 /**
  * @license
  * Copyright (c) 2017 The Polymer Project Authors. All rights reserved.
@@ -226,67 +226,67 @@ const S = {}, le = {};
  * subject to an additional IP rights grant found at
  * http://polymer.github.io/PATENTS.txt
  */
-const k = `{{lit-${String(Math.random()).slice(2)}}}`, Ee = `<!--${k}-->`, de = new RegExp(`${k}|${Ee}`), B = "$lit$";
-class Je {
+const N = `{{lit-${String(Math.random()).slice(2)}}}`, Se = `<!--${N}-->`, ce = new RegExp(`${N}|${Se}`), B = "$lit$";
+class Ye {
   constructor(e, n) {
     this.parts = [], this.element = n;
-    const t = [], o = [], s = document.createTreeWalker(n.content, 133, null, !1);
-    let d = 0, c = -1, a = 0;
+    const t = [], r = [], s = document.createTreeWalker(n.content, 133, null, !1);
+    let l = 0, c = -1, a = 0;
     const { strings: u, values: { length: p } } = e;
     for (; a < p; ) {
-      const r = s.nextNode();
-      if (r === null) {
-        s.currentNode = o.pop();
+      const o = s.nextNode();
+      if (o === null) {
+        s.currentNode = r.pop();
         continue;
       }
-      if (c++, r.nodeType === 1) {
-        if (r.hasAttributes()) {
-          const l = r.attributes, { length: f } = l;
-          let h = 0;
-          for (let g = 0; g < f; g++)
-            ce(l[g].name, B) && h++;
-          for (; h-- > 0; ) {
-            const g = u[a], v = Y.exec(g)[2], x = v.toLowerCase() + B, m = r.getAttribute(x);
-            r.removeAttribute(x);
-            const C = m.split(de);
-            this.parts.push({ type: "attribute", index: c, name: v, strings: C }), a += C.length - 1;
+      if (c++, o.nodeType === 1) {
+        if (o.hasAttributes()) {
+          const d = o.attributes, { length: h } = d;
+          let g = 0;
+          for (let x = 0; x < h; x++)
+            ue(d[x].name, B) && g++;
+          for (; g-- > 0; ) {
+            const x = u[a], f = G.exec(x)[2], v = f.toLowerCase() + B, m = o.getAttribute(v);
+            o.removeAttribute(v);
+            const C = m.split(ce);
+            this.parts.push({ type: "attribute", index: c, name: f, strings: C }), a += C.length - 1;
           }
         }
-        r.tagName === "TEMPLATE" && (o.push(r), s.currentNode = r.content);
-      } else if (r.nodeType === 3) {
-        const l = r.data;
-        if (l.indexOf(k) >= 0) {
-          const f = r.parentNode, h = l.split(de), g = h.length - 1;
-          for (let v = 0; v < g; v++) {
-            let x, m = h[v];
+        o.tagName === "TEMPLATE" && (r.push(o), s.currentNode = o.content);
+      } else if (o.nodeType === 3) {
+        const d = o.data;
+        if (d.indexOf(N) >= 0) {
+          const h = o.parentNode, g = d.split(ce), x = g.length - 1;
+          for (let f = 0; f < x; f++) {
+            let v, m = g[f];
             if (m === "")
-              x = P();
+              v = P();
             else {
-              const C = Y.exec(m);
-              C !== null && ce(C[2], B) && (m = m.slice(0, C.index) + C[1] + C[2].slice(0, -B.length) + C[3]), x = document.createTextNode(m);
+              const C = G.exec(m);
+              C !== null && ue(C[2], B) && (m = m.slice(0, C.index) + C[1] + C[2].slice(0, -B.length) + C[3]), v = document.createTextNode(m);
             }
-            f.insertBefore(x, r), this.parts.push({ type: "node", index: ++c });
+            h.insertBefore(v, o), this.parts.push({ type: "node", index: ++c });
           }
-          h[g] === "" ? (f.insertBefore(P(), r), t.push(r)) : r.data = h[g], a += g;
+          g[x] === "" ? (h.insertBefore(P(), o), t.push(o)) : o.data = g[x], a += x;
         }
-      } else if (r.nodeType === 8)
-        if (r.data === k) {
-          const l = r.parentNode;
-          (r.previousSibling === null || c === d) && (c++, l.insertBefore(P(), r)), d = c, this.parts.push({ type: "node", index: c }), r.nextSibling === null ? r.data = "" : (t.push(r), c--), a++;
+      } else if (o.nodeType === 8)
+        if (o.data === N) {
+          const d = o.parentNode;
+          (o.previousSibling === null || c === l) && (c++, d.insertBefore(P(), o)), l = c, this.parts.push({ type: "node", index: c }), o.nextSibling === null ? o.data = "" : (t.push(o), c--), a++;
         } else {
-          let l = -1;
-          for (; (l = r.data.indexOf(k, l + 1)) !== -1; )
+          let d = -1;
+          for (; (d = o.data.indexOf(N, d + 1)) !== -1; )
             this.parts.push({ type: "node", index: -1 }), a++;
         }
     }
-    for (const r of t)
-      r.parentNode.removeChild(r);
+    for (const o of t)
+      o.parentNode.removeChild(o);
   }
 }
-const ce = (i, e) => {
+const ue = (i, e) => {
   const n = i.length - e.length;
   return n >= 0 && i.slice(n) === e;
-}, Ye = (i) => i.index !== -1, P = () => document.createComment(""), Y = (
+}, Je = (i) => i.index !== -1, P = () => document.createComment(""), G = (
   // eslint-disable-next-line no-control-regex
   /([ \x09\x0a\x0c\x0d])([^\0-\x1F\x7F-\x9F "'>=/]+)([ \x09\x0a\x0c\x0d]*=[ \x09\x0a\x0c\x0d]*(?:[^ \x09\x0a\x0c\x0d"'`<>=]*|"[^"]*|'[^']*))$/
 );
@@ -303,7 +303,7 @@ const ce = (i, e) => {
  * subject to an additional IP rights grant found at
  * http://polymer.github.io/PATENTS.txt
  */
-class ue {
+class he {
   constructor(e, n, t) {
     this.__parts = [], this.template = e, this.processor = n, this.options = t;
   }
@@ -315,15 +315,15 @@ class ue {
       t !== void 0 && t.commit();
   }
   _clone() {
-    const e = ae ? this.template.element.content.cloneNode(!0) : document.importNode(this.template.element.content, !0), n = [], t = this.template.parts, o = document.createTreeWalker(e, 133, null, !1);
-    let s = 0, d = 0, c, a = o.nextNode();
+    const e = le ? this.template.element.content.cloneNode(!0) : document.importNode(this.template.element.content, !0), n = [], t = this.template.parts, r = document.createTreeWalker(e, 133, null, !1);
+    let s = 0, l = 0, c, a = r.nextNode();
     for (; s < t.length; ) {
-      if (c = t[s], !Ye(c)) {
+      if (c = t[s], !Je(c)) {
         this.__parts.push(void 0), s++;
         continue;
       }
-      for (; d < c.index; )
-        d++, a.nodeName === "TEMPLATE" && (n.push(a), o.currentNode = a.content), (a = o.nextNode()) === null && (o.currentNode = n.pop(), a = o.nextNode());
+      for (; l < c.index; )
+        l++, a.nodeName === "TEMPLATE" && (n.push(a), r.currentNode = a.content), (a = r.nextNode()) === null && (r.currentNode = n.pop(), a = r.nextNode());
       if (c.type === "node") {
         const u = this.processor.handleTextExpression(this.options);
         u.insertAfterNode(a.previousSibling), this.__parts.push(u);
@@ -331,7 +331,7 @@ class ue {
         this.__parts.push(...this.processor.handleAttributeExpressions(a, c.name, c.strings, this.options));
       s++;
     }
-    return ae && (document.adoptNode(e), customElements.upgrade(e)), e;
+    return le && (document.adoptNode(e), customElements.upgrade(e)), e;
   }
 }
 /**
@@ -347,10 +347,10 @@ class ue {
  * subject to an additional IP rights grant found at
  * http://polymer.github.io/PATENTS.txt
  */
-const he = window.trustedTypes && trustedTypes.createPolicy("lit-html", { createHTML: (i) => i }), Ge = ` ${k} `;
-class Se {
-  constructor(e, n, t, o) {
-    this.strings = e, this.values = n, this.type = t, this.processor = o;
+const pe = window.trustedTypes && trustedTypes.createPolicy("lit-html", { createHTML: (i) => i }), Ge = ` ${N} `;
+class Me {
+  constructor(e, n, t, r) {
+    this.strings = e, this.values = n, this.type = t, this.processor = r;
   }
   /**
    * Returns a string of HTML used to create a `<template>` element.
@@ -358,18 +358,18 @@ class Se {
   getHTML() {
     const e = this.strings.length - 1;
     let n = "", t = !1;
-    for (let o = 0; o < e; o++) {
-      const s = this.strings[o], d = s.lastIndexOf("<!--");
-      t = (d > -1 || t) && s.indexOf("-->", d + 1) === -1;
-      const c = Y.exec(s);
-      c === null ? n += s + (t ? Ge : Ee) : n += s.substr(0, c.index) + c[1] + c[2] + B + c[3] + k;
+    for (let r = 0; r < e; r++) {
+      const s = this.strings[r], l = s.lastIndexOf("<!--");
+      t = (l > -1 || t) && s.indexOf("-->", l + 1) === -1;
+      const c = G.exec(s);
+      c === null ? n += s + (t ? Ge : Se) : n += s.substr(0, c.index) + c[1] + c[2] + B + c[3] + N;
     }
     return n += this.strings[e], n;
   }
   getTemplateElement() {
     const e = document.createElement("template");
     let n = this.getHTML();
-    return he !== void 0 && (n = he.createHTML(n)), e.innerHTML = n, e;
+    return pe !== void 0 && (n = pe.createHTML(n)), e.innerHTML = n, e;
   }
 }
 /**
@@ -385,19 +385,19 @@ class Se {
  * subject to an additional IP rights grant found at
  * http://polymer.github.io/PATENTS.txt
  */
-const Q = (i) => i === null || !(typeof i == "object" || typeof i == "function"), G = (i) => Array.isArray(i) || // eslint-disable-next-line @typescript-eslint/no-explicit-any
+const ee = (i) => i === null || !(typeof i == "object" || typeof i == "function"), K = (i) => Array.isArray(i) || // eslint-disable-next-line @typescript-eslint/no-explicit-any
 !!(i && i[Symbol.iterator]);
-class Me {
+class He {
   constructor(e, n, t) {
     this.dirty = !0, this.element = e, this.name = n, this.strings = t, this.parts = [];
-    for (let o = 0; o < t.length - 1; o++)
-      this.parts[o] = this._createPart();
+    for (let r = 0; r < t.length - 1; r++)
+      this.parts[r] = this._createPart();
   }
   /**
    * Creates a single part. Override this to create a differnt type of part.
    */
   _createPart() {
-    return new He(this);
+    return new Pe(this);
   }
   _getValue() {
     const e = this.strings, n = e.length - 1, t = this.parts;
@@ -405,44 +405,44 @@ class Me {
       const s = t[0].value;
       if (typeof s == "symbol")
         return String(s);
-      if (typeof s == "string" || !G(s))
+      if (typeof s == "string" || !K(s))
         return s;
     }
-    let o = "";
+    let r = "";
     for (let s = 0; s < n; s++) {
-      o += e[s];
-      const d = t[s];
-      if (d !== void 0) {
-        const c = d.value;
-        if (Q(c) || !G(c))
-          o += typeof c == "string" ? c : String(c);
+      r += e[s];
+      const l = t[s];
+      if (l !== void 0) {
+        const c = l.value;
+        if (ee(c) || !K(c))
+          r += typeof c == "string" ? c : String(c);
         else
           for (const a of c)
-            o += typeof a == "string" ? a : String(a);
+            r += typeof a == "string" ? a : String(a);
       }
     }
-    return o += e[n], o;
+    return r += e[n], r;
   }
   commit() {
     this.dirty && (this.dirty = !1, this.element.setAttribute(this.name, this._getValue()));
   }
 }
-class He {
+class Pe {
   constructor(e) {
     this.value = void 0, this.committer = e;
   }
   setValue(e) {
-    e !== S && (!Q(e) || e !== this.value) && (this.value = e, R(e) || (this.committer.dirty = !0));
+    e !== M && (!ee(e) || e !== this.value) && (this.value = e, R(e) || (this.committer.dirty = !0));
   }
   commit() {
     for (; R(this.value); ) {
       const e = this.value;
-      this.value = S, e(this);
+      this.value = M, e(this);
     }
-    this.value !== S && this.committer.commit();
+    this.value !== M && this.committer.commit();
   }
 }
-class j {
+class q {
   constructor(e) {
     this.value = void 0, this.__pendingValue = void 0, this.options = e;
   }
@@ -488,10 +488,10 @@ class j {
       return;
     for (; R(this.__pendingValue); ) {
       const n = this.__pendingValue;
-      this.__pendingValue = S, n(this);
+      this.__pendingValue = M, n(this);
     }
     const e = this.__pendingValue;
-    e !== S && (Q(e) ? e !== this.value && this.__commitText(e) : e instanceof Se ? this.__commitTemplateResult(e) : e instanceof Node ? this.__commitNode(e) : G(e) ? this.__commitIterable(e) : e === le ? (this.value = le, this.clear()) : this.__commitText(e));
+    e !== M && (ee(e) ? e !== this.value && this.__commitText(e) : e instanceof Me ? this.__commitTemplateResult(e) : e instanceof Node ? this.__commitNode(e) : K(e) ? this.__commitIterable(e) : e === de ? (this.value = de, this.clear()) : this.__commitText(e));
   }
   __insert(e) {
     this.endNode.parentNode.insertBefore(e, this.endNode);
@@ -507,20 +507,20 @@ class j {
   }
   __commitTemplateResult(e) {
     const n = this.options.templateFactory(e);
-    if (this.value instanceof ue && this.value.template === n)
+    if (this.value instanceof he && this.value.template === n)
       this.value.update(e.values);
     else {
-      const t = new ue(n, e.processor, this.options), o = t._clone();
-      t.update(e.values), this.__commitNode(o), this.value = t;
+      const t = new he(n, e.processor, this.options), r = t._clone();
+      t.update(e.values), this.__commitNode(r), this.value = t;
     }
   }
   __commitIterable(e) {
     Array.isArray(this.value) || (this.value = [], this.clear());
     const n = this.value;
-    let t = 0, o;
+    let t = 0, r;
     for (const s of e)
-      o = n[t], o === void 0 && (o = new j(this.options), n.push(o), t === 0 ? o.appendIntoPart(this) : o.insertAfterPart(n[t - 1])), o.setValue(s), o.commit(), t++;
-    t < n.length && (n.length = t, this.clear(o && o.endNode));
+      r = n[t], r === void 0 && (r = new q(this.options), n.push(r), t === 0 ? r.appendIntoPart(this) : r.insertAfterPart(n[t - 1])), r.setValue(s), r.commit(), t++;
+    t < n.length && (n.length = t, this.clear(r && r.endNode));
   }
   clear(e = this.startNode) {
     Ie(this.startNode.parentNode, e.nextSibling, this.endNode);
@@ -538,15 +538,15 @@ class Ke {
   commit() {
     for (; R(this.__pendingValue); ) {
       const n = this.__pendingValue;
-      this.__pendingValue = S, n(this);
+      this.__pendingValue = M, n(this);
     }
-    if (this.__pendingValue === S)
+    if (this.__pendingValue === M)
       return;
     const e = !!this.__pendingValue;
-    this.value !== e && (e ? this.element.setAttribute(this.name, "") : this.element.removeAttribute(this.name), this.value = e), this.__pendingValue = S;
+    this.value !== e && (e ? this.element.setAttribute(this.name, "") : this.element.removeAttribute(this.name), this.value = e), this.__pendingValue = M;
   }
 }
-class Qe extends Me {
+class Qe extends He {
   constructor(e, n, t) {
     super(e, n, t), this.single = t.length === 2 && t[0] === "" && t[1] === "";
   }
@@ -560,14 +560,14 @@ class Qe extends Me {
     this.dirty && (this.dirty = !1, this.element[this.name] = this._getValue());
   }
 }
-class et extends He {
+class et extends Pe {
 }
-let Pe = !1;
+let Ne = !1;
 (() => {
   try {
     const i = {
       get capture() {
-        return Pe = !0, !1;
+        return Ne = !0, !1;
       }
     };
     window.addEventListener("test", i, i), window.removeEventListener("test", i, i);
@@ -576,7 +576,7 @@ let Pe = !1;
 })();
 class tt {
   constructor(e, n, t) {
-    this.value = void 0, this.__pendingValue = void 0, this.element = e, this.eventName = n, this.eventContext = t, this.__boundHandleEvent = (o) => this.handleEvent(o);
+    this.value = void 0, this.__pendingValue = void 0, this.element = e, this.eventName = n, this.eventContext = t, this.__boundHandleEvent = (r) => this.handleEvent(r);
   }
   setValue(e) {
     this.__pendingValue = e;
@@ -584,18 +584,18 @@ class tt {
   commit() {
     for (; R(this.__pendingValue); ) {
       const s = this.__pendingValue;
-      this.__pendingValue = S, s(this);
+      this.__pendingValue = M, s(this);
     }
-    if (this.__pendingValue === S)
+    if (this.__pendingValue === M)
       return;
-    const e = this.__pendingValue, n = this.value, t = e == null || n != null && (e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive), o = e != null && (n == null || t);
-    t && this.element.removeEventListener(this.eventName, this.__boundHandleEvent, this.__options), o && (this.__options = nt(e), this.element.addEventListener(this.eventName, this.__boundHandleEvent, this.__options)), this.value = e, this.__pendingValue = S;
+    const e = this.__pendingValue, n = this.value, t = e == null || n != null && (e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive), r = e != null && (n == null || t);
+    t && this.element.removeEventListener(this.eventName, this.__boundHandleEvent, this.__options), r && (this.__options = nt(e), this.element.addEventListener(this.eventName, this.__boundHandleEvent, this.__options)), this.value = e, this.__pendingValue = M;
   }
   handleEvent(e) {
     typeof this.value == "function" ? this.value.call(this.eventContext || this.element, e) : this.value.handleEvent(e);
   }
 }
-const nt = (i) => i && (Pe ? { capture: i.capture, passive: i.passive, once: i.once } : i.capture);
+const nt = (i) => i && (Ne ? { capture: i.capture, passive: i.passive, once: i.once } : i.capture);
 /**
  * @license
  * Copyright (c) 2017 The Polymer Project Authors. All rights reserved.
@@ -619,19 +619,19 @@ class it {
    * @param strings The string literals. There are always at least two strings,
    *   event for fully-controlled bindings with a single expression.
    */
-  handleAttributeExpressions(e, n, t, o) {
+  handleAttributeExpressions(e, n, t, r) {
     const s = n[0];
-    return s === "." ? new Qe(e, n.slice(1), t).parts : s === "@" ? [new tt(e, n.slice(1), o.eventContext)] : s === "?" ? [new Ke(e, n.slice(1), t)] : new Me(e, n, t).parts;
+    return s === "." ? new Qe(e, n.slice(1), t).parts : s === "@" ? [new tt(e, n.slice(1), r.eventContext)] : s === "?" ? [new Ke(e, n.slice(1), t)] : new He(e, n, t).parts;
   }
   /**
    * Create parts for a text-position binding.
    * @param templateFactory
    */
   handleTextExpression(e) {
-    return new j(e);
+    return new q(e);
   }
 }
-const rt = new it();
+const ot = new it();
 /**
  * @license
  * Copyright (c) 2017 The Polymer Project Authors. All rights reserved.
@@ -645,19 +645,19 @@ const rt = new it();
  * subject to an additional IP rights grant found at
  * http://polymer.github.io/PATENTS.txt
  */
-function ot(i) {
-  let e = pe.get(i.type);
+function rt(i) {
+  let e = fe.get(i.type);
   e === void 0 && (e = {
     stringsArray: /* @__PURE__ */ new WeakMap(),
     keyString: /* @__PURE__ */ new Map()
-  }, pe.set(i.type, e));
+  }, fe.set(i.type, e));
   let n = e.stringsArray.get(i.strings);
   if (n !== void 0)
     return n;
-  const t = i.strings.join(k);
-  return n = e.keyString.get(t), n === void 0 && (n = new Je(i, i.getTemplateElement()), e.keyString.set(t, n)), e.stringsArray.set(i.strings, n), n;
+  const t = i.strings.join(N);
+  return n = e.keyString.get(t), n === void 0 && (n = new Ye(i, i.getTemplateElement()), e.keyString.set(t, n)), e.stringsArray.set(i.strings, n), n;
 }
-const pe = /* @__PURE__ */ new Map();
+const fe = /* @__PURE__ */ new Map();
 /**
  * @license
  * Copyright (c) 2017 The Polymer Project Authors. All rights reserved.
@@ -671,9 +671,9 @@ const pe = /* @__PURE__ */ new Map();
  * subject to an additional IP rights grant found at
  * http://polymer.github.io/PATENTS.txt
  */
-const fe = /* @__PURE__ */ new WeakMap(), K = (i, e, n) => {
-  let t = fe.get(e);
-  t === void 0 && (Ie(e, e.firstChild), fe.set(e, t = new j(Object.assign({ templateFactory: ot }, n))), t.appendInto(e)), t.setValue(i), t.commit();
+const ge = /* @__PURE__ */ new WeakMap(), Q = (i, e, n) => {
+  let t = ge.get(e);
+  t === void 0 && (Ie(e, e.firstChild), ge.set(e, t = new q(Object.assign({ templateFactory: rt }, n))), t.appendInto(e)), t.setValue(i), t.commit();
 };
 /**
  * @license
@@ -689,7 +689,7 @@ const fe = /* @__PURE__ */ new WeakMap(), K = (i, e, n) => {
  * http://polymer.github.io/PATENTS.txt
  */
 typeof window < "u" && (window.litHtmlVersions || (window.litHtmlVersions = [])).push("1.4.1");
-const T = (i, ...e) => new Se(i, e, "html", rt);
+const T = (i, ...e) => new Me(i, e, "html", ot);
 var ke = function() {
   var i = /* @__PURE__ */ new Set();
   return { on: function(e) {
@@ -757,44 +757,44 @@ const st = (i) => {
     }
   };
 };
-function Ne(i) {
+function Ve(i) {
   return i && i.__esModule && Object.prototype.hasOwnProperty.call(i, "default") ? i.default : i;
 }
-var q, ge;
+var Z, me;
 function at() {
-  return ge || (ge = 1, q = function(e, n) {
+  return me || (me = 1, Z = function(e, n) {
     n || (n = [0, ""]), e = String(e);
     var t = parseFloat(e, 10);
     return n[0] = t, n[1] = e.match(/[\d.\-\+]*\s*(.*)/)[1] || "", n;
-  }), q;
+  }), Z;
 }
-var Z, me;
+var U, ve;
 function lt() {
-  if (me) return Z;
-  me = 1;
+  if (ve) return U;
+  ve = 1;
   var i = at();
-  Z = o;
+  U = r;
   var e = t("in", document.body);
-  function n(s, d) {
-    var c = i(getComputedStyle(s).getPropertyValue(d));
-    return c[0] * o(c[1], s);
+  function n(s, l) {
+    var c = i(getComputedStyle(s).getPropertyValue(l));
+    return c[0] * r(c[1], s);
   }
-  function t(s, d) {
+  function t(s, l) {
     var c = document.createElement("div");
-    c.style.height = "128" + s, d.appendChild(c);
+    c.style.height = "128" + s, l.appendChild(c);
     var a = n(c, "height") / 128;
-    return d.removeChild(c), a;
+    return l.removeChild(c), a;
   }
-  function o(s, d) {
+  function r(s, l) {
     if (!s) return null;
-    switch (d = d || document.body, s = (s + "" || "px").trim().toLowerCase(), (d === window || d === document) && (d = document.body), s) {
+    switch (l = l || document.body, s = (s + "" || "px").trim().toLowerCase(), (l === window || l === document) && (l = document.body), s) {
       case "%":
-        return d.clientHeight / 100;
+        return l.clientHeight / 100;
       case "ch":
       case "ex":
-        return t(s, d);
+        return t(s, l);
       case "em":
-        return n(d, "font-size");
+        return n(l, "font-size");
       case "rem":
         return n(document.body, "font-size");
       case "vw":
@@ -820,23 +820,23 @@ function lt() {
     }
     var c = i(s);
     if (!isNaN(c[0]) && c[1]) {
-      var a = o(c[1], d);
+      var a = r(c[1], l);
       return typeof a == "number" ? c[0] * a : null;
     }
     return null;
   }
-  return Z;
+  return U;
 }
 var dt = lt();
-const N = /* @__PURE__ */ Ne(dt), ct = (i, e = !1) => e ? T`<span
+const k = /* @__PURE__ */ Ve(dt), ct = (i, e = !1) => e ? T`<span
             style="pointer-events: none; border: 2px dotted red; position: absolute; left: ${i.left}px; top: ${i.top}px; width: ${i.width}px; height: ${i.height}px;"
         ></span>` : T`<span
             style="pointer-events: none; border-bottom: 2px dotted red; position: absolute; left: ${i.left}px; top: ${i.top}px; width: ${i.width}px; height: ${i.height}px;"
         ></span>`;
-class Ve extends HTMLElement {
+class Ae extends HTMLElement {
   constructor(e) {
-    super(), this.hoverPadding = 8, this.isFocus = !1, this.isHovering = !1, this.attributeChangedCallback = (n, t, o) => {
-      this[n] && (this[n] = o, n === "target" && (this.targetElement = document.querySelector(o)));
+    super(), this.hoverPadding = 8, this.isFocus = !1, this.isHovering = !1, this.attributeChangedCallback = (n, t, r) => {
+      this[n] && (this[n] = r, n === "target" && (this.targetElement = document.querySelector(r)));
     }, this.onMouseEnter = () => {
       var n;
       this.isHovering = !0, (n = this.onEnter) == null || n.call(this);
@@ -844,28 +844,28 @@ class Ve extends HTMLElement {
       var n;
       this.isHovering = !1, (n = this.onLeave) == null || n.call(this), this.resetHoverState();
     }, this.renderAnnotationMarkers = (n) => {
-      const t = n.rectItems.map((o) => ct(o, n.highlightRectIdSet.has(o.id)));
-      K(t, this.annotationBox);
+      const t = n.rectItems.map((r) => ct(r, n.highlightRectIdSet.has(r.id)));
+      Q(t, this.annotationBox);
     }, this.onFocus = () => {
       this.isFocus = !0;
     }, this.onBlur = () => {
       this.isFocus = !1;
     }, this.isHoverRectItem = (n) => !!this.store.get().mouseHoverRectIdMap.get(n.id), this.onMouseUpdate = (n) => {
-      const t = this.store.get(), o = this.hoverPadding, s = t.rectItems.filter((d) => {
+      const t = this.store.get(), r = this.hoverPadding, s = t.rectItems.filter((l) => {
         const c = {
-          x: n.clientX - d.boxAbsoluteX,
-          y: n.clientY - d.boxAbsoluteY
+          x: n.clientX - l.boxAbsoluteX,
+          y: n.clientY - l.boxAbsoluteY
         };
-        return d.left - o <= c.x && d.left + d.width + o >= c.x && d.top - o <= c.y && d.top + d.height + o >= c.y;
-      }).map((d) => d.id);
-      t.rectItems.forEach((d) => {
+        return l.left - r <= c.x && l.left + l.width + r >= c.x && l.top - r <= c.y && l.top + l.height + r >= c.y;
+      }).map((l) => l.id);
+      t.rectItems.forEach((l) => {
         var u, p;
-        const c = t.mouseHoverRectIdMap.get(d.id), a = s.includes(d.id);
-        !c && a ? (u = t.annotationItems.find((r) => r.id === d.id)) == null || u.onMouseEnter({
-          rectItem: d
-        }) : c && !a && ((p = t.annotationItems.find((r) => r.id === d.id)) == null || p.onMouseLeave({
-          rectItem: d
-        })), t.mouseHoverRectIdMap.set(d.id, a);
+        const c = t.mouseHoverRectIdMap.get(l.id), a = s.includes(l.id);
+        !c && a ? (u = t.annotationItems.find((o) => o.id === l.id)) == null || u.onMouseEnter({
+          rectItem: l
+        }) : c && !a && ((p = t.annotationItems.find((o) => o.id === l.id)) == null || p.onMouseLeave({
+          rectItem: l
+        })), t.mouseHoverRectIdMap.set(l.id, a);
       }), this.store.highlightRectIndexes(s);
     }, this.store = st(), this.targetElement = e == null ? void 0 : e.targetElement, this.onEnter = e == null ? void 0 : e.onEnter, this.onLeave = e == null ? void 0 : e.onLeave, this.hoverPadding = (e == null ? void 0 : e.hoverPadding) ?? 8;
   }
@@ -880,8 +880,8 @@ class Ve extends HTMLElement {
       "style",
       "color: transparent; border: position: absolute; top: 0px; left: 0px; pointer-events: none;"
     );
-    const o = document.createElement("div");
-    o.className = "annotationBox", t.append(o), n.append(t), this.annotationBox = o, this.targetElement.dataset.attachedTextCheckerElement = "true", this.targetElement.addEventListener("mousemove", this.onMouseUpdate), this.targetElement.addEventListener("focus", this.onFocus), this.targetElement.addEventListener("blur", this.onBlur), this.targetElement.addEventListener("mouseenter", this.onMouseEnter), this.targetElement.addEventListener("mouseleave", this.onMouseLeave), this.store.onChange(() => {
+    const r = document.createElement("div");
+    r.className = "annotationBox", t.append(r), n.append(t), this.annotationBox = r, this.targetElement.dataset.attachedTextCheckerElement = "true", this.targetElement.addEventListener("mousemove", this.onMouseUpdate), this.targetElement.addEventListener("focus", this.onFocus), this.targetElement.addEventListener("blur", this.onBlur), this.targetElement.addEventListener("mouseenter", this.onMouseEnter), this.targetElement.addEventListener("mouseleave", this.onMouseLeave), this.store.onChange(() => {
       this.renderAnnotationMarkers(this.store.get());
     });
   }
@@ -895,104 +895,104 @@ class Ve extends HTMLElement {
     this.store.clearHoverState();
   }
   updateAnnotations(e) {
-    const n = this.targetElement, t = window.getComputedStyle(n), s = ["box-sizing"].map((I) => `${I}: ${t.getPropertyValue(I)};`).join("");
+    const n = this.targetElement, t = window.getComputedStyle(n), s = ["box-sizing"].map((L) => `${L}: ${t.getPropertyValue(L)};`).join("");
     this.annotationBox.setAttribute(
       "style",
       `color: transparent; overflow:hidden; position: absolute; pointer-events: none; ${s}`
     );
-    const d = n.offsetTop, c = n.offsetLeft, a = n.offsetHeight, u = n.clientWidth + parseInt(t.borderLeftWidth || "0", 10) + parseInt(t.borderRightWidth || "0", 10), p = t.zIndex !== null && t.zIndex !== "auto" ? +t.zIndex : 0;
-    this.annotationBox.style.zIndex = `${p + 1}`, this.annotationBox.style.left = `${c}px`, this.annotationBox.style.top = `${d}px`, this.annotationBox.style.height = `${a}px`, this.annotationBox.style.width = `${u}px`;
-    const r = N(t.getPropertyValue("font-size")) ?? 16.123, l = N(t.getPropertyValue("margin-top")) ?? 0, f = N(t.getPropertyValue("margin-bottom")) ?? 0, h = N(t.getPropertyValue("border-width")) ?? 0, g = N(t.getPropertyValue("padding-top")) ?? 0, v = N(t.getPropertyValue("padding-bottom")) ?? 0, x = n.getBoundingClientRect(), m = x.x, C = x.y, w = x.width, b = x.height, _ = {
+    const l = n.offsetTop, c = n.offsetLeft, a = n.offsetHeight, u = n.clientWidth + parseInt(t.borderLeftWidth || "0", 10) + parseInt(t.borderRightWidth || "0", 10), p = t.zIndex !== null && t.zIndex !== "auto" ? +t.zIndex : 0;
+    this.annotationBox.style.zIndex = `${p + 1}`, this.annotationBox.style.left = `${c}px`, this.annotationBox.style.top = `${l}px`, this.annotationBox.style.height = `${a}px`, this.annotationBox.style.width = `${u}px`;
+    const o = k(t.getPropertyValue("font-size")) ?? 16.123, d = k(t.getPropertyValue("margin-top")) ?? 0, h = k(t.getPropertyValue("margin-bottom")) ?? 0, g = k(t.getPropertyValue("border-width")) ?? 0, x = k(t.getPropertyValue("padding-top")) ?? 0, f = k(t.getPropertyValue("padding-bottom")) ?? 0, v = n.getBoundingClientRect(), m = v.x, C = v.y, b = v.width, F = v.height, w = {
       top: n.scrollTop,
       left: n.scrollLeft
     };
     this.annotationBox.scrollTop = n.scrollTop, this.annotationBox.scrollLeft = n.scrollLeft;
-    const y = e.slice().reverse();
-    let F = !1;
-    const M = y.flatMap((I) => {
-      var ee, te, ne, ie;
-      if (F)
+    const _ = e.slice().reverse();
+    let y = !1;
+    const I = _.flatMap((L) => {
+      var te, ne, ie, oe;
+      if (y)
         return [];
-      const Be = I.start, $e = I.end, L = se(this.targetElement, Be, {
+      const W = L.start, $e = L.end, E = ae(this.targetElement, W, {
         reuse: !0,
         returnHeight: !0,
         returnDiv: !1,
         debug: !1
       });
-      if (L.top + r < _.top)
-        return F = !0, [];
-      const W = se(this.targetElement, $e, {
+      if (E.top + o < w.top)
+        return y = !0, [];
+      const O = ae(this.targetElement, $e, {
         reuse: !0,
         returnHeight: !0,
         returnDiv: !0,
         debug: !1
       });
-      return L.top === W.top ? [
+      return E.top === O.top ? [
         {
-          id: I.id,
+          id: L.id,
           // left and top is visible position
           // annotationBox(textarea) also scroll with same position of actual textarea
-          left: L.left - _.left,
-          top: L.top - _.top,
-          height: r,
+          left: E.left - w.left,
+          top: E.top - w.top,
+          height: o,
           //startCoordinate.height,
-          width: W.left - L.left,
-          boxMarginTop: l,
-          boxMarginBottom: f,
-          boxBorderWidth: h,
+          width: O.left - E.left,
+          boxMarginTop: d,
+          boxMarginBottom: h,
+          boxBorderWidth: g,
           boxAbsoluteX: m,
           boxAbsoluteY: C,
-          boxWidth: w,
-          boxHeight: b,
-          boxPaddingTop: g,
-          boxPaddingBottom: v
+          boxWidth: b,
+          boxHeight: F,
+          boxPaddingTop: x,
+          boxPaddingBottom: f
         }
       ] : (
         // two line
         [
           {
-            id: I.id,
-            left: L.left - _.left,
-            top: L.top - _.top,
-            height: r,
+            id: L.id,
+            left: E.left - w.left,
+            top: E.top - w.top,
+            height: o,
             //startCoordinate.height,
-            width: (((te = (ee = L == null ? void 0 : L._div) == null ? void 0 : ee.getBoundingClientRect()) == null ? void 0 : te.width) ?? 0) - L.left,
-            boxMarginTop: l,
-            boxMarginBottom: f,
-            boxBorderWidth: h,
+            width: (((ne = (te = E == null ? void 0 : E._div) == null ? void 0 : te.getBoundingClientRect()) == null ? void 0 : ne.width) ?? 0) - E.left,
+            boxMarginTop: d,
+            boxMarginBottom: h,
+            boxBorderWidth: g,
             boxAbsoluteX: m,
             boxAbsoluteY: C,
-            boxWidth: w,
-            boxHeight: b,
-            boxPaddingTop: g,
-            boxPaddingBottom: v
+            boxWidth: b,
+            boxHeight: F,
+            boxPaddingTop: x,
+            boxPaddingBottom: f
           },
           {
-            id: I.id,
-            left: -_.left,
-            top: W.top - _.top,
-            height: r,
-            width: (((ie = (ne = L == null ? void 0 : L._div) == null ? void 0 : ne.getBoundingClientRect()) == null ? void 0 : ie.left) ?? 0) + W.left,
-            boxMarginTop: l,
-            boxMarginBottom: f,
-            boxBorderWidth: h,
+            id: L.id,
+            left: -w.left,
+            top: O.top - w.top,
+            height: o,
+            width: (((oe = (ie = E == null ? void 0 : E._div) == null ? void 0 : ie.getBoundingClientRect()) == null ? void 0 : oe.left) ?? 0) + O.left,
+            boxMarginTop: d,
+            boxMarginBottom: h,
+            boxBorderWidth: g,
             boxAbsoluteX: m,
             boxAbsoluteY: C,
-            boxWidth: w,
-            boxHeight: b,
-            boxPaddingTop: g,
-            boxPaddingBottom: v
+            boxWidth: b,
+            boxHeight: F,
+            boxPaddingTop: x,
+            boxPaddingBottom: f
           }
         ]
       );
     });
     this.store.update({
       annotationItems: e,
-      rectItems: M
+      rectItems: I
     });
   }
 }
-window.customElements.get("text-checker-element") || window.customElements.define("text-checker-element", Ve);
+window.customElements.get("text-checker-element") || window.customElements.define("text-checker-element", Ae);
 const ut = (i) => {
   let e = {
     ...i
@@ -1015,8 +1015,8 @@ const ut = (i) => {
       }, n.emit();
     },
     removeCardById(t) {
-      var o;
-      ((o = e == null ? void 0 : e.card) == null ? void 0 : o.id) === t && (e = {
+      var r;
+      ((r = e == null ? void 0 : e.card) == null ? void 0 : r.id) === t && (e = {
         ...e,
         card: void 0
       }, n.emit());
@@ -1029,7 +1029,7 @@ const ut = (i) => {
     }
   };
 };
-class Ae extends HTMLElement {
+class Be extends HTMLElement {
   constructor(e) {
     super(), this.isHovering = !1, this.onMouseEnter = () => {
       var n;
@@ -1038,15 +1038,15 @@ class Ae extends HTMLElement {
       var n;
       this.isHovering = !1, (n = this.onLeave) == null || n.call(this);
     }, this.renderAnnotationMarkers = (n) => {
-      var p, r, l, f;
+      var d, h, g, x;
       const t = n.targetRect;
       if (!t)
         return;
       if (!n.card) {
-        K("", this.overlay);
+        Q("", this.overlay);
         return;
       }
-      const o = 16, s = n.card.message.split(/\n/)[0], d = T` <svg
+      const r = 16, s = n.card.message.split(/\n/)[0], l = T` <svg
             class="popup-listItem--icon"
             width="24"
             height="24"
@@ -1061,31 +1061,39 @@ class Ae extends HTMLElement {
         n.card.fixable ? {
           message: s,
           label: T`Fix it!`,
-          onClick: (p = n.handlers) == null ? void 0 : p.onFixText,
-          icon: d
+          onClick: (d = n.handlers) == null ? void 0 : d.onFixText,
+          icon: l
         } : {
           message: n.card.message
         },
+        ...(n.card.suggestions ?? []).map((f, v) => ({
+          label: T`${f.message}`,
+          onClick: () => {
+            var m, C;
+            (C = (m = n.handlers) == null ? void 0 : m.onApplySuggestion) == null || C.call(m, v);
+          },
+          icon: l
+        })),
         ...n.card.fixable ? [
           {
             label: T`Fix
                               <span class="popup-listItem--ruleName">${n.card.messageRuleId}</span> problems`,
-            onClick: (r = n.handlers) == null ? void 0 : r.onFixRule,
-            icon: d
+            onClick: (h = n.handlers) == null ? void 0 : h.onFixRule,
+            icon: l
           }
         ] : [],
         ...n.card.fixable ? [
           {
             label: T`Fix all problems`,
-            onClick: (l = n.handlers) == null ? void 0 : l.onFixAll,
-            icon: d
+            onClick: (g = n.handlers) == null ? void 0 : g.onFixAll,
+            icon: l
           }
         ] : [],
         {
           label: T`Ignore`,
           onClick: () => {
-            var h, g;
-            (g = (h = n.handlers) == null ? void 0 : h.onIgnore) == null || g.call(h);
+            var f, v;
+            (v = (f = n.handlers) == null ? void 0 : f.onIgnore) == null || v.call(f);
           },
           icon: T`
                     <svg
@@ -1106,7 +1114,7 @@ class Ae extends HTMLElement {
         },
         {
           label: T`Rule <span class="popup-listItem--ruleName">${n.card.messageRuleId}</span>`,
-          onClick: (f = n.handlers) == null ? void 0 : f.onSeeDocument,
+          onClick: (x = n.handlers) == null ? void 0 : x.onSeeDocument,
           icon: T` <svg
                     class="popup-listItem--iconImage"
                     width="24"
@@ -1135,46 +1143,51 @@ class Ae extends HTMLElement {
                     />
                 </svg>`
         }
-      ], a = T` <ul class="popoup-list" style="--padding: ${o}px">
-            ${c.map((h) => {
-        const g = {
-          handleEvent: h.onClick
+      ], a = T` <ul class="popoup-list" style="--padding: ${r}px">
+            ${c.map((f) => {
+        const v = {
+          handleEvent: f.onClick
         };
-        return h.message ? h.onClick ? T` <li
-                            @click=${g}
+        return f.message ? f.onClick ? T` <li
+                            @click=${v}
                             class="popup-listItem"
-                            style="--padding: ${o}px;"
+                            style="--padding: ${r}px;"
                             tabindex="0"
                         >
-                            <p class="popup-listItem-message">${h.message}</p>
-                            <p class="popup-listItem-content">${h.icon}${h.label}</p>
+                            <p class="popup-listItem-message">${f.message}</p>
+                            <p class="popup-listItem-content">${f.icon}${f.label}</p>
                         </li>` : T` <li
                             class="popup-listItem"
-                            style="--padding: ${o}px; padding-bottom: 0;"
+                            style="--padding: ${r}px; padding-bottom: 0;"
                             tabindex="0"
                         >
-                            <p class="popup-listItem-message">${h.message}</p>
-                            <p class="popup-listItem-content">${h.icon}${h.label}</p>
+                            <p class="popup-listItem-message">${f.message}</p>
+                            <p class="popup-listItem-content">${f.icon}${f.label}</p>
                         </li>` : T` <li
-                    @click=${g}
+                    @click=${v}
                     class="popup-listItem"
-                    style="--padding: ${o}px;"
+                    style="--padding: ${r}px;"
                     tabindex="0"
                 >
-                    <p class="popup-listItem-content">${h.icon}${h.label}</p>
+                    <p class="popup-listItem-content">${f.icon}${f.label}</p>
                 </li>`;
       })}
-        </ul>`, u = `position: fixed; z-index: 2147483644; min-width: 300px; max-width: 800px; top: ${t.top}px; left: ${t.left - o}px;`;
-      this.overlay.setAttribute("style", u), K(a, this.overlay);
+        </ul>`, u = `position: fixed; z-index: 2147483644; min-width: 300px; max-width: 800px; top: ${t.top}px; left: ${t.left - r}px;`;
+      this.overlay.setAttribute("style", u), Q(a, this.overlay);
+      const p = document.documentElement.clientHeight, o = this.overlay.getBoundingClientRect().height;
+      if (t.top + o > p) {
+        const f = t.top - (t.height ?? 0) - o;
+        this.overlay.style.top = `${Math.max(0, f)}px`, this.overlay.style.maxHeight = `${p}px`, this.overlay.style.overflowY = "auto";
+      }
     }, this.onEnter = e.onEnter, this.onLeave = e.onLeave, this.store = ut();
   }
   connectedCallback() {
     const e = this.attachShadow({ mode: "closed" }), n = document.createElement("div");
     n.className = "popup";
-    const t = document.createElement("style"), o = "#F35373", s = "#9095AA";
+    const t = document.createElement("style"), r = "#F35373", s = "#9095AA";
     t.textContent = `
 :root {
-    --highlight-color: ${o};
+    --highlight-color: ${r};
     --highlight-textColor: ${s};
 }
 .popup {
@@ -1228,7 +1241,7 @@ class Ae extends HTMLElement {
 }
 .popup-listItem:hover {
     color: #fff;
-    background-color: ${o};
+    background-color: ${r};
 }
 .popup-listItem:hover .popup-listItem--icon {
     fill: #ffffff !important;
@@ -1259,32 +1272,32 @@ class Ae extends HTMLElement {
     this.store.removeAllCard();
   }
 }
-window.customElements.get("textchecker-popoup-element") || window.customElements.define("textchecker-popoup-element", Ae);
-var O = { exports: {} }, ve;
+window.customElements.get("textchecker-popoup-element") || window.customElements.define("textchecker-popoup-element", Be);
+var z = { exports: {} }, xe;
 function ht() {
-  if (ve) return O.exports;
-  ve = 1;
+  if (xe) return z.exports;
+  xe = 1;
   const i = (e, n, t = {}) => {
     if (!Number.isFinite(n))
       throw new TypeError("Expected `wait` to be a finite number");
-    let o, s, d = [];
+    let r, s, l = [];
     return function(...c) {
       return new Promise((a) => {
         const u = t.leading && !s;
         clearTimeout(s), s = setTimeout(() => {
           s = null;
-          const p = t.leading ? o : e.apply(this, c);
-          for (a of d)
+          const p = t.leading ? r : e.apply(this, c);
+          for (a of l)
             a(p);
-          d = [];
-        }, n), u ? (o = e.apply(this, c), a(o)) : d.push(a);
+          l = [];
+        }, n), u ? (r = e.apply(this, c), a(r)) : l.push(a);
       });
     };
   };
-  return O.exports = i, O.exports.default = i, O.exports;
+  return z.exports = i, z.exports.default = i, z.exports;
 }
 var pt = ht();
-const ft = /* @__PURE__ */ Ne(pt), xe = localStorage.DEBUG ?? "", gt = xe === "*" ? xe.startsWith("@textlint") : !1, E = (...i) => {
+const ft = /* @__PURE__ */ Ve(pt), Ce = localStorage.DEBUG ?? "", gt = Ce === "*" ? Ce.startsWith("@textlint") : !1, S = (...i) => {
   gt && console.log("[textchecker-element]", ...i);
 }, mt = () => {
   let i = !1;
@@ -1295,7 +1308,7 @@ const ft = /* @__PURE__ */ Ne(pt), xe = localStorage.DEBUG ?? "", gt = xe === "*
     }
   };
 }, vt = (i) => {
-  const e = new Ae(i);
+  const e = new Be(i);
   return document.body.append(e), e;
 };
 function xt(i) {
@@ -1311,97 +1324,110 @@ const Ct = ({
   lintEngine: n
 }) => {
   if (!i)
-    return E("Can not attach. No textarea", i), () => {
+    return S("Can not attach. No textarea", i), () => {
     };
   if (i.readOnly)
-    return E("Can not attach textarea that is readonly", i), () => {
+    return S("Can not attach textarea that is readonly", i), () => {
     };
   if (i.dataset.attachedTextCheckerElement === "true")
-    return E("Can not attach textarea that is already attached", i), () => {
+    return S("Can not attach textarea that is already attached", i), () => {
     };
   const t = () => {
-    E("dismissCards", {
-      textCheckerPopup: o.isHovering,
+    S("dismissCards", {
+      textCheckerPopup: r.isHovering,
       textChecker: s.isHovering,
       textCheckerF: s.isFocus
-    }), !o.isHovering && !s.isHovering && !s.isFocus && (o.dismissCards(), s.resetHoverState());
-  }, o = vt({
+    }), !r.isHovering && !s.isHovering && !s.isFocus && (r.dismissCards(), s.resetHoverState());
+  }, r = vt({
     onLeave() {
       t();
     }
-  }), s = new Ve({
+  }), s = new Ae({
     targetElement: i,
     hoverPadding: 20,
     onLeave() {
-      t();
+      setTimeout(t, 500);
     }
   });
   i.before(s);
-  const d = mt(), c = ft(async () => {
-    if (!xt(i) || d.onComposition)
+  const l = mt(), c = ft(async () => {
+    if (!xt(i) || l.onComposition)
       return;
-    const f = i.value, h = await n.lintText({
-      text: f
+    const h = i.value, g = await n.lintText({
+      text: h
     });
-    E("lint results", h);
-    const g = async (x, m) => {
+    S("lint results", g);
+    const x = async (v, m) => {
       const C = i.value;
-      C === f && C !== x && (i.value = x, await a(), o.dismissCard(m));
-    }, v = h.flatMap((x) => x.messages.map((m) => {
-      var _;
-      const C = m.range ?? ((_ = m.fix) == null ? void 0 : _.range) ?? [m.index, m.index + 1], w = {
+      C === h && C !== v && (i.value = v, await a(), r.dismissCard(m));
+    }, f = g.flatMap((v) => v.messages.map((m) => {
+      var w;
+      const C = m.range ?? ((w = m.fix) == null ? void 0 : w.range) ?? [m.index, m.index + 1], b = {
         id: `${m.ruleId}::${C[0]}-${C[1]}`,
         message: m.message,
         messageRuleId: m.ruleId,
-        fixable: !!m.fix
+        fixable: !!m.fix,
+        suggestions: m.suggestions
       };
-      let b = null;
+      let F = null;
       return {
         id: `${m.ruleId}::${C[0]}-${C[1]}`,
         start: C[0],
         end: C[1],
-        onMouseEnter: ({ rectItem: y }) => {
-          E("annotation - onMouseEnter"), b && clearTimeout(b), o.updateCard({
-            card: w,
+        onMouseEnter: ({ rectItem: _ }) => {
+          S("annotation - onMouseEnter"), F && clearTimeout(F), r.updateCard({
+            card: b,
             rect: {
-              top: y.boxBorderWidth + y.boxMarginTop + y.boxPaddingTop + y.boxAbsoluteY + y.top + y.height,
-              left: y.boxAbsoluteX + y.left,
-              width: y.width
+              top: _.boxBorderWidth + _.boxMarginTop + _.boxPaddingTop + _.boxAbsoluteY + _.top + _.height,
+              left: _.boxAbsoluteX + _.left,
+              width: _.width,
+              height: _.height
             },
             handlers: {
               async onFixText() {
-                const F = await n.fixText({
-                  text: f,
+                const y = await n.fixText({
+                  text: h,
                   messages: [m]
                 });
-                await g(F.output, w);
+                await x(y.output, b);
+              },
+              async onApplySuggestion(y) {
+                var W;
+                const I = (W = m.suggestions) == null ? void 0 : W[y];
+                if (!I)
+                  return;
+                const L = await n.fixText({
+                  text: h,
+                  messages: [{ ...m, fix: I.fix }]
+                });
+                await x(L.output, b);
               },
               async onFixAll() {
-                const F = await n.fixText({
-                  text: f,
-                  messages: x.messages
+                const y = await n.fixText({
+                  text: h,
+                  messages: v.messages
                 });
-                await g(F.output, w);
+                await x(y.output, b);
               },
               async onFixRule() {
-                const F = x.messages.filter(
-                  (I) => I.ruleId === m.ruleId
-                ), M = await n.fixText({
-                  text: f,
-                  messages: F
+                const y = v.messages.filter(
+                  (L) => L.ruleId === m.ruleId
+                ), I = await n.fixText({
+                  text: h,
+                  messages: y
                 });
-                await g(M.output, w);
+                await x(I.output, b);
               },
               async onIgnore() {
                 await n.ignoreText({
-                  text: f,
+                  text: h,
                   message: m
-                }), await a();
+                }), r.dismissCard(b), await a();
               },
               onSeeDocument() {
-                const F = m.ruleId.includes("/") ? m.ruleId.split("/")[1] : m.ruleId;
+                const y = m.ruleId.includes("/") ? m.ruleId.split("/")[1] : m.ruleId;
                 window.open(
-                  `https://github.com/search?q=textlint ${encodeURIComponent(F)}`,
+                  `https://github.com/search?q=textlint ${encodeURIComponent(y)}`,
                   "_blank",
                   "noopener"
                 );
@@ -1409,105 +1435,105 @@ const Ct = ({
             }
           });
         },
-        async onMouseLeave({ rectItem: y }) {
+        async onMouseLeave({ rectItem: _ }) {
           try {
-            E("annotation - onMouseLeave"), b = setTimeout(() => {
-              const F = s.isHoverRectItem(y);
-              E("dismiss", {
-                textCheckerPopup: o.isHovering,
-                isRectElementHover: F
-              }), !(o.isHovering || F) && o.dismissCard(w);
+            S("annotation - onMouseLeave"), F = setTimeout(() => {
+              const y = s.isHoverRectItem(_);
+              S("dismiss", {
+                textCheckerPopup: r.isHovering,
+                isRectElementHover: y
+              }), !(r.isHovering || y) && r.dismissCard(b);
             }, 500);
-          } catch (F) {
-            E("Abort dismiss popup", F);
+          } catch (y) {
+            S("Abort dismiss popup", y);
           }
         }
       };
     }));
-    E("annotations", v), s.updateAnnotations(v);
+    S("annotations", f), s.updateAnnotations(f);
   }, e), a = async () => {
     try {
       await c();
-    } catch (f) {
-      E("update error", f), s.updateAnnotations([]);
+    } catch (h) {
+      S("update error", h), s.updateAnnotations([]);
     }
   }, u = new ResizeObserver(() => {
-    E("ResizeObserver do update"), o.dismissCards(), s.resetAnnotations(), a();
+    S("ResizeObserver do update"), r.dismissCards(), s.resetAnnotations(), a();
   });
   u.observe(i);
   const p = () => {
-    o.dismissCards(), s.resetAnnotations(), a();
-  }, r = () => {
-    o.dismissCards(), a();
-  }, l = (f) => {
-    f.relatedTarget === s || f.relatedTarget === o || o.dismissCards();
+    r.dismissCards(), s.resetAnnotations(), a();
+  }, o = () => {
+    r.dismissCards(), a();
+  }, d = (h) => {
+    h.relatedTarget === s || h.relatedTarget === r || r.dismissCards();
   };
-  return i.addEventListener("compositionstart", d), i.addEventListener("compositionend", d), i.addEventListener("input", c), i.addEventListener("focus", r), i.addEventListener("blur", l), i.addEventListener("focusout", t), window.addEventListener("scroll", p), i.addEventListener("scroll", p), a(), () => {
-    window.removeEventListener("scroll", p), i.removeEventListener("scroll", p), i.removeEventListener("compositionstart", d), i.removeEventListener("compositionend", d), i.removeEventListener("input", c), i.removeEventListener("focus", r), i.removeEventListener("blur", l), u.disconnect();
+  return i.addEventListener("compositionstart", l), i.addEventListener("compositionend", l), i.addEventListener("input", c), i.addEventListener("focus", o), i.addEventListener("blur", d), i.addEventListener("focusout", t), window.addEventListener("scroll", p), i.addEventListener("scroll", p), a(), () => {
+    window.removeEventListener("scroll", p), i.removeEventListener("scroll", p), i.removeEventListener("compositionstart", l), i.removeEventListener("compositionend", l), i.removeEventListener("input", c), i.removeEventListener("focus", o), i.removeEventListener("blur", d), u.disconnect();
   };
 };
-var U = {}, H = {}, z = { exports: {} }, X, Ce;
-function bt() {
-  if (Ce) return X;
-  Ce = 1;
-  var i = 1e3, e = i * 60, n = e * 60, t = n * 24, o = t * 7, s = t * 365.25;
-  X = function(p, r) {
-    r = r || {};
-    var l = typeof p;
-    if (l === "string" && p.length > 0)
-      return d(p);
-    if (l === "number" && isFinite(p))
-      return r.long ? a(p) : c(p);
+var X = {}, H = {}, D = { exports: {} }, Y, ye;
+function yt() {
+  if (ye) return Y;
+  ye = 1;
+  var i = 1e3, e = i * 60, n = e * 60, t = n * 24, r = t * 7, s = t * 365.25;
+  Y = function(p, o) {
+    o = o || {};
+    var d = typeof p;
+    if (d === "string" && p.length > 0)
+      return l(p);
+    if (d === "number" && isFinite(p))
+      return o.long ? a(p) : c(p);
     throw new Error(
       "val is not a non-empty string or a valid number. val=" + JSON.stringify(p)
     );
   };
-  function d(p) {
+  function l(p) {
     if (p = String(p), !(p.length > 100)) {
-      var r = /^(-?(?:\d+)?\.?\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)?$/i.exec(
+      var o = /^(-?(?:\d+)?\.?\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)?$/i.exec(
         p
       );
-      if (r) {
-        var l = parseFloat(r[1]), f = (r[2] || "ms").toLowerCase();
-        switch (f) {
+      if (o) {
+        var d = parseFloat(o[1]), h = (o[2] || "ms").toLowerCase();
+        switch (h) {
           case "years":
           case "year":
           case "yrs":
           case "yr":
           case "y":
-            return l * s;
+            return d * s;
           case "weeks":
           case "week":
           case "w":
-            return l * o;
+            return d * r;
           case "days":
           case "day":
           case "d":
-            return l * t;
+            return d * t;
           case "hours":
           case "hour":
           case "hrs":
           case "hr":
           case "h":
-            return l * n;
+            return d * n;
           case "minutes":
           case "minute":
           case "mins":
           case "min":
           case "m":
-            return l * e;
+            return d * e;
           case "seconds":
           case "second":
           case "secs":
           case "sec":
           case "s":
-            return l * i;
+            return d * i;
           case "milliseconds":
           case "millisecond":
           case "msecs":
           case "msec":
           case "ms":
-            return l;
+            return d;
           default:
             return;
         }
@@ -1515,104 +1541,104 @@ function bt() {
     }
   }
   function c(p) {
-    var r = Math.abs(p);
-    return r >= t ? Math.round(p / t) + "d" : r >= n ? Math.round(p / n) + "h" : r >= e ? Math.round(p / e) + "m" : r >= i ? Math.round(p / i) + "s" : p + "ms";
+    var o = Math.abs(p);
+    return o >= t ? Math.round(p / t) + "d" : o >= n ? Math.round(p / n) + "h" : o >= e ? Math.round(p / e) + "m" : o >= i ? Math.round(p / i) + "s" : p + "ms";
   }
   function a(p) {
-    var r = Math.abs(p);
-    return r >= t ? u(p, r, t, "day") : r >= n ? u(p, r, n, "hour") : r >= e ? u(p, r, e, "minute") : r >= i ? u(p, r, i, "second") : p + " ms";
+    var o = Math.abs(p);
+    return o >= t ? u(p, o, t, "day") : o >= n ? u(p, o, n, "hour") : o >= e ? u(p, o, e, "minute") : o >= i ? u(p, o, i, "second") : p + " ms";
   }
-  function u(p, r, l, f) {
-    var h = r >= l * 1.5;
-    return Math.round(p / l) + " " + f + (h ? "s" : "");
+  function u(p, o, d, h) {
+    var g = o >= d * 1.5;
+    return Math.round(p / d) + " " + h + (g ? "s" : "");
   }
-  return X;
+  return Y;
 }
 var J, be;
-function yt() {
+function bt() {
   if (be) return J;
   be = 1;
   function i(e) {
-    t.debug = t, t.default = t, t.coerce = u, t.disable = c, t.enable = s, t.enabled = a, t.humanize = bt(), t.destroy = p, Object.keys(e).forEach((r) => {
-      t[r] = e[r];
+    t.debug = t, t.default = t, t.coerce = u, t.disable = c, t.enable = s, t.enabled = a, t.humanize = yt(), t.destroy = p, Object.keys(e).forEach((o) => {
+      t[o] = e[o];
     }), t.names = [], t.skips = [], t.formatters = {};
-    function n(r) {
-      let l = 0;
-      for (let f = 0; f < r.length; f++)
-        l = (l << 5) - l + r.charCodeAt(f), l |= 0;
-      return t.colors[Math.abs(l) % t.colors.length];
+    function n(o) {
+      let d = 0;
+      for (let h = 0; h < o.length; h++)
+        d = (d << 5) - d + o.charCodeAt(h), d |= 0;
+      return t.colors[Math.abs(d) % t.colors.length];
     }
     t.selectColor = n;
-    function t(r) {
-      let l, f = null, h, g;
-      function v(...x) {
-        if (!v.enabled)
+    function t(o) {
+      let d, h = null, g, x;
+      function f(...v) {
+        if (!f.enabled)
           return;
-        const m = v, C = Number(/* @__PURE__ */ new Date()), w = C - (l || C);
-        m.diff = w, m.prev = l, m.curr = C, l = C, x[0] = t.coerce(x[0]), typeof x[0] != "string" && x.unshift("%O");
-        let b = 0;
-        x[0] = x[0].replace(/%([a-zA-Z%])/g, (y, F) => {
-          if (y === "%%")
+        const m = f, C = Number(/* @__PURE__ */ new Date()), b = C - (d || C);
+        m.diff = b, m.prev = d, m.curr = C, d = C, v[0] = t.coerce(v[0]), typeof v[0] != "string" && v.unshift("%O");
+        let F = 0;
+        v[0] = v[0].replace(/%([a-zA-Z%])/g, (_, y) => {
+          if (_ === "%%")
             return "%";
-          b++;
-          const M = t.formatters[F];
-          if (typeof M == "function") {
-            const I = x[b];
-            y = M.call(m, I), x.splice(b, 1), b--;
+          F++;
+          const I = t.formatters[y];
+          if (typeof I == "function") {
+            const L = v[F];
+            _ = I.call(m, L), v.splice(F, 1), F--;
           }
-          return y;
-        }), t.formatArgs.call(m, x), (m.log || t.log).apply(m, x);
+          return _;
+        }), t.formatArgs.call(m, v), (m.log || t.log).apply(m, v);
       }
-      return v.namespace = r, v.useColors = t.useColors(), v.color = t.selectColor(r), v.extend = o, v.destroy = t.destroy, Object.defineProperty(v, "enabled", {
+      return f.namespace = o, f.useColors = t.useColors(), f.color = t.selectColor(o), f.extend = r, f.destroy = t.destroy, Object.defineProperty(f, "enabled", {
         enumerable: !0,
         configurable: !1,
-        get: () => f !== null ? f : (h !== t.namespaces && (h = t.namespaces, g = t.enabled(r)), g),
-        set: (x) => {
-          f = x;
+        get: () => h !== null ? h : (g !== t.namespaces && (g = t.namespaces, x = t.enabled(o)), x),
+        set: (v) => {
+          h = v;
         }
-      }), typeof t.init == "function" && t.init(v), v;
+      }), typeof t.init == "function" && t.init(f), f;
     }
-    function o(r, l) {
-      const f = t(this.namespace + (typeof l > "u" ? ":" : l) + r);
-      return f.log = this.log, f;
+    function r(o, d) {
+      const h = t(this.namespace + (typeof d > "u" ? ":" : d) + o);
+      return h.log = this.log, h;
     }
-    function s(r) {
-      t.save(r), t.namespaces = r, t.names = [], t.skips = [];
-      const l = (typeof r == "string" ? r : "").trim().replace(/\s+/g, ",").split(",").filter(Boolean);
-      for (const f of l)
-        f[0] === "-" ? t.skips.push(f.slice(1)) : t.names.push(f);
+    function s(o) {
+      t.save(o), t.namespaces = o, t.names = [], t.skips = [];
+      const d = (typeof o == "string" ? o : "").trim().replace(/\s+/g, ",").split(",").filter(Boolean);
+      for (const h of d)
+        h[0] === "-" ? t.skips.push(h.slice(1)) : t.names.push(h);
     }
-    function d(r, l) {
-      let f = 0, h = 0, g = -1, v = 0;
-      for (; f < r.length; )
-        if (h < l.length && (l[h] === r[f] || l[h] === "*"))
-          l[h] === "*" ? (g = h, v = f, h++) : (f++, h++);
-        else if (g !== -1)
-          h = g + 1, v++, f = v;
+    function l(o, d) {
+      let h = 0, g = 0, x = -1, f = 0;
+      for (; h < o.length; )
+        if (g < d.length && (d[g] === o[h] || d[g] === "*"))
+          d[g] === "*" ? (x = g, f = h, g++) : (h++, g++);
+        else if (x !== -1)
+          g = x + 1, f++, h = f;
         else
           return !1;
-      for (; h < l.length && l[h] === "*"; )
-        h++;
-      return h === l.length;
+      for (; g < d.length && d[g] === "*"; )
+        g++;
+      return g === d.length;
     }
     function c() {
-      const r = [
+      const o = [
         ...t.names,
-        ...t.skips.map((l) => "-" + l)
+        ...t.skips.map((d) => "-" + d)
       ].join(",");
-      return t.enable(""), r;
+      return t.enable(""), o;
     }
-    function a(r) {
-      for (const l of t.skips)
-        if (d(r, l))
+    function a(o) {
+      for (const d of t.skips)
+        if (l(o, d))
           return !1;
-      for (const l of t.names)
-        if (d(r, l))
+      for (const d of t.names)
+        if (l(o, d))
           return !0;
       return !1;
     }
-    function u(r) {
-      return r instanceof Error ? r.stack || r.message : r;
+    function u(o) {
+      return o instanceof Error ? o.stack || o.message : o;
     }
     function p() {
       console.warn("Instance method `debug.destroy()` is deprecated and no longer does anything. It will be removed in the next major version of `debug`.");
@@ -1621,10 +1647,10 @@ function yt() {
   }
   return J = i, J;
 }
-var ye;
+var we;
 function wt() {
-  return ye || (ye = 1, (function(i, e) {
-    e.formatArgs = t, e.save = o, e.load = s, e.useColors = n, e.storage = d(), e.destroy = /* @__PURE__ */ (() => {
+  return we || (we = 1, (function(i, e) {
+    e.formatArgs = t, e.save = r, e.load = s, e.useColors = n, e.storage = l(), e.destroy = /* @__PURE__ */ (() => {
       let a = !1;
       return () => {
         a || (a = !0, console.warn("Instance method `debug.destroy()` is deprecated and no longer does anything. It will be removed in the next major version of `debug`."));
@@ -1724,14 +1750,14 @@ function wt() {
         return;
       const u = "color: " + this.color;
       a.splice(1, 0, u, "color: inherit");
-      let p = 0, r = 0;
-      a[0].replace(/%[a-zA-Z%]/g, (l) => {
-        l !== "%%" && (p++, l === "%c" && (r = p));
-      }), a.splice(r, 0, u);
+      let p = 0, o = 0;
+      a[0].replace(/%[a-zA-Z%]/g, (d) => {
+        d !== "%%" && (p++, d === "%c" && (o = p));
+      }), a.splice(o, 0, u);
     }
     e.log = console.debug || console.log || (() => {
     });
-    function o(a) {
+    function r(a) {
       try {
         a ? e.storage.setItem("debug", a) : e.storage.removeItem("debug");
       } catch {
@@ -1745,13 +1771,13 @@ function wt() {
       }
       return !a && typeof process < "u" && "env" in process && (a = process.env.DEBUG), a;
     }
-    function d() {
+    function l() {
       try {
         return localStorage;
       } catch {
       }
     }
-    i.exports = yt()(e);
+    i.exports = bt()(e);
     const { formatters: c } = i.exports;
     c.j = function(a) {
       try {
@@ -1760,91 +1786,94 @@ function wt() {
         return "[UnexpectedJSONParseError]: " + u.message;
       }
     };
-  })(z, z.exports)), z.exports;
+  })(D, D.exports)), D.exports;
 }
-var we;
+var Fe;
 function Ft() {
-  if (we) return H;
-  we = 1;
+  if (Fe) return H;
+  Fe = 1;
   var i = H && H.__importDefault || function(u) {
     return u && u.__esModule ? u : { default: u };
   };
-  Object.defineProperty(H, "__esModule", { value: !0 }), H.applyFixesToText = d, H.applyFixesToSourceCode = c, H.revertSourceCode = a;
+  Object.defineProperty(H, "__esModule", { value: !0 }), H.applyFixesToText = l, H.applyFixesToSourceCode = c, H.revertSourceCode = a;
   const n = (0, i(wt()).default)("textlint:source-code-fixer"), t = "\uFEFF";
-  function o(u, p) {
-    const r = u.line - p.line;
-    return r === 0 ? u.column - p.column : r;
+  function r(u, p) {
+    const o = u.line - p.line;
+    return o === 0 ? u.column - p.column : o;
   }
   function s(u) {
     return JSON.parse(JSON.stringify(u));
   }
-  function d(u, p) {
-    const r = u.charCodeAt(0) === 65279;
+  function l(u, p) {
+    const o = u.charCodeAt(0) === 65279;
     return c({
-      text: u,
-      hasBOM: r
+      // `applyFixesToSourceCode` writes the BOM from `hasBOM`, so the text it is given must not carry one too,
+      // as `TextlintSourceCodeImpl` keeps it apart from the text. Ranges are counted without the BOM
+      text: o ? u.slice(1) : u,
+      hasBOM: o
     }, p).output;
   }
   function c(u, p) {
     n("Applying fixes");
-    const r = u.text, l = [], f = [], h = p.slice(), g = [];
-    let v = r.length, x = u.hasBOM ? t : "";
-    if (h.forEach((m) => {
-      m && m.fix !== void 0 ? g.push(m) : l.push(m);
-    }), g.length) {
-      n("Found fixes to apply"), g.sort((C, w) => w.fix.range[1] - C.fix.range[1] || w.fix.range[0] - C.fix.range[0]);
-      const m = r.split("");
-      return g.forEach((C) => {
-        const w = C.fix;
-        let b = w.range[0];
-        const _ = w.range[1];
-        let y = w.text;
-        if (_ <= v) {
-          b < 0 && (x = "", b = 0), b === 0 && y[0] === t && (x = t, y = y.slice(1));
-          const F = m.splice(b, _ - b, y);
-          v = b;
-          const M = s(C);
-          M.fix = {
-            range: [b, b + y.length],
-            text: F.join("")
-          }, f.push(M);
+    const o = u.text, d = [], h = [], g = p.slice(), x = [];
+    let f = o.length, v = u.hasBOM ? t : "";
+    if (g.forEach((m) => {
+      m && m.fix !== void 0 ? x.push(m) : d.push(m);
+    }), x.length) {
+      n("Found fixes to apply"), x.sort((b, F) => F.fix.range[1] - b.fix.range[1] || F.fix.range[0] - b.fix.range[0]);
+      const m = [];
+      let C = o.length;
+      return x.forEach((b) => {
+        const F = b.fix;
+        let w = F.range[0];
+        const _ = F.range[1];
+        let y = F.text;
+        if (_ <= f && w <= f) {
+          w < 0 && (v = "", w = 0), w === 0 && y[0] === t && (v = t, y = y.slice(1));
+          const I = Math.max(w, _);
+          m.push(o.slice(I, C), y), C = w, f = w;
+          const L = s(b);
+          L.fix = {
+            range: [w, w + y.length],
+            text: o.slice(w, I)
+          }, h.push(L);
         } else
-          l.push(C);
-      }), {
+          d.push(b);
+      }), m.push(o.slice(0, C)), {
         fixed: !0,
-        messages: h,
+        messages: g,
         // have order
-        applyingMessages: f.reverse(),
+        applyingMessages: h.reverse(),
         // have order
-        remainingMessages: l.sort(o),
+        remainingMessages: d.sort(r),
         // have not order
-        output: x + m.join("")
+        output: v + m.reverse().join("")
       };
     } else
       return n("No fixes to apply"), {
         fixed: !1,
-        messages: h,
-        applyingMessages: f,
-        remainingMessages: l,
-        output: x + r
+        messages: g,
+        applyingMessages: h,
+        remainingMessages: d,
+        output: v + o
       };
   }
   function a(u, p) {
     n("Restore applied fixes");
-    let r = u.text;
-    return p.forEach((l) => {
-      const f = {
-        text: r,
+    let o = u.text;
+    return p.forEach((d) => {
+      const h = {
+        text: o,
         hasBOM: u.hasBOM
       };
-      r = c(f, [l]).output;
-    }), r;
+      o = c(h, [d]).output;
+    }), o;
   }
   return H;
 }
-var Fe;
+var _e;
 function _t() {
-  return Fe || (Fe = 1, (function(i) {
+  return _e || (_e = 1, (function(i) {
     Object.defineProperty(i, "__esModule", { value: !0 }), i.revertSourceCode = i.applyFixesToSourceCode = i.applyFixesToText = void 0;
     var e = /* @__PURE__ */ Ft();
     Object.defineProperty(i, "applyFixesToText", { enumerable: !0, get: function() {
@@ -1854,11 +1883,11 @@ function _t() {
     } }), Object.defineProperty(i, "revertSourceCode", { enumerable: !0, get: function() {
       return e.revertSourceCode;
     } });
-  })(U)), U;
+  })(X)), X;
 }
 var Lt = /* @__PURE__ */ _t();
-const _e = document.querySelector("#js-status"), V = (i) => {
-  _e && (_e.textContent = i);
+const Le = document.querySelector("#js-status"), V = (i) => {
+  Le && (Le.textContent = i);
 }, Tt = (i) => {
   let e = null;
   const n = new Promise((t) => {
@@ -1867,8 +1896,8 @@ const _e = document.querySelector("#js-status"), V = (i) => {
   return i.addEventListener(
     "message",
     function(t) {
-      const o = t.data;
-      o.command === "init" && e && e(o.metadata);
+      const r = t.data;
+      r.command === "init" && e && e(r.metadata);
     },
     {
       once: !0
@@ -1878,51 +1907,51 @@ const _e = document.querySelector("#js-status"), V = (i) => {
       return n;
     }
   };
-}, Le = () => crypto.randomUUID(), It = ({ worker: i, ext: e }) => ({
-  lintText: async ({ text: o }) => {
+}, Te = () => crypto.randomUUID(), Et = ({ worker: i, ext: e }) => ({
+  lintText: async ({ text: r }) => {
     V("linting...");
-    const s = new AbortController(), d = new Promise((c, a) => {
-      const u = Le();
+    const s = new AbortController(), l = new Promise((c, a) => {
+      const u = Te();
       return i.addEventListener(
         "message",
         (p) => {
-          const r = p.data;
-          r.command === "error" && (!("id" in r) || r.id === u) ? a(r.error) : r.command === "lint:result" && r.id === u && c([r.result]);
+          const o = p.data;
+          o.command === "error" && (!("id" in o) || o.id === u) ? a(o.error) : o.command === "lint:result" && o.id === u && c([o.result]);
         },
         { signal: s.signal }
       ), i.postMessage({
         id: u,
         command: "lint",
-        text: o,
+        text: r,
         ext: e
       });
     });
-    return d.then(() => {
+    return l.then(() => {
       V("linted");
     }).catch(() => {
       V("failed to lint");
     }).finally(() => {
       s.abort();
-    }), d;
+    }), l;
   },
   fixText: async ({
-    text: o,
+    text: r,
     message: s
   }) => {
     V("fixing...");
-    const d = new AbortController(), c = new Promise((a, u) => {
-      const p = Le();
+    const l = new AbortController(), c = new Promise((a, u) => {
+      const p = Te();
       return i.addEventListener(
         "message",
-        (r) => {
-          const l = r.data;
-          l.command === "error" && (!("id" in l) || l.id === p) ? u(l.error) : l.command === "fix:result" && l.id === p && a(l.result);
+        (o) => {
+          const d = o.data;
+          d.command === "error" && (!("id" in d) || d.id === p) ? u(d.error) : d.command === "fix:result" && d.id === p && a(d.result);
         },
-        { signal: d.signal }
+        { signal: l.signal }
       ), i.postMessage({
         id: p,
         command: "fix",
-        text: o,
+        text: r,
         ruleId: s == null ? void 0 : s.ruleId,
         ext: e
       });
@@ -1932,7 +1961,7 @@ const _e = document.querySelector("#js-status"), V = (i) => {
     }).catch(() => {
       V("failed to fix");
     }).finally(() => {
-      d.abort();
+      l.abort();
     }), c;
   }
 });
@@ -1940,51 +1969,49 @@ function A(i) {
   return i.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
 }
 async function St(i) {
-  var l, f;
-  const e = new Worker(i), n = Tt(e), t = new URL(location.href).searchParams.get("text"), o = document.querySelectorAll("textarea"), s = It({ worker: e, ext: ".md" }), d = await n.ready(), c = /* @__PURE__ */ new Map(), a = (h, g) => {
-    var x;
-    const v = g.range ?? ((x = g == null ? void 0 : g.fix) == null ? void 0 : x.range) ?? [g.index, g.index + 1];
-    return h.slice(v[0], v[1]);
+  var d;
+  const e = new Worker(i), n = Tt(e), t = new URL(location.href).searchParams.get("text"), r = document.querySelectorAll("textarea"), s = Et({ worker: e, ext: ".md" }), l = await n.ready(), c = /* @__PURE__ */ new Map(), a = (h, g) => {
+    var f;
+    const x = g.range ?? ((f = g == null ? void 0 : g.fix) == null ? void 0 : f.range) ?? [g.index, g.index + 1];
+    return h.slice(x[0], x[1]);
   }, u = ({ text: h, message: g }) => {
-    const v = c.get(g.ruleId);
-    return v ? v.has(a(h, g)) : !1;
+    const x = c.get(g.ruleId);
+    return x ? x.has(a(h, g)) : !1;
   }, p = {
     async lintText({ text: h }) {
-      return (await s.lintText({ text: h })).map((v) => ({
-        filePath: v.filePath,
-        messages: v.messages.filter((x) => !u({ text: h, message: x }))
+      return (await s.lintText({ text: h })).map((x) => ({
+        filePath: x.filePath,
+        messages: x.messages.filter((f) => !u({ text: h, message: f }))
       }));
     },
     async fixText({ text: h, messages: g }) {
-      const v = g.filter((x) => !u({ text: h, message: x }));
+      const x = g.filter((f) => !u({ text: h, message: f }));
       return {
-        output: Lt.applyFixesToText(h, v)
+        output: Lt.applyFixesToText(h, x)
       };
     },
     async ignoreText({ text: h, message: g }) {
-      const v = c.get(g.ruleId) ?? /* @__PURE__ */ new Set();
-      return v.add(a(h, g)), c.set(g.ruleId, v), !0;
+      const x = c.get(g.ruleId) ?? /* @__PURE__ */ new Set();
+      return x.add(a(h, g)), c.set(g.ruleId, x), !0;
     }
   };
-  o.forEach((h) => {
+  r.forEach((h) => {
     t && (h.value = t), Ct({
       textAreaElement: h,
       lintingDebounceMs: 200,
       lintEngine: p
     });
   });
-  const r = document.createElement("div");
-  r.innerHTML = `
+  const o = document.createElement("div");
+  o.innerHTML = `
 <h3>Script metadata</h3>
 <ul>
-    ${Object.entries(d).map(([h, g]) => {
-    const v = (x, m) => x === "homepage" ? `<a href="${A(m)}">${A(m)}</a>` : typeof m == "object" ? `<pre>${A(JSON.stringify(m, null, 4))}</pre>` : A(m);
-    return `<dt>${A(h)}</dt><dd>${v(h, g)}</dd>`;
+    ${Object.entries(l).map(([h, g]) => {
+    const x = (f, v) => f === "homepage" ? `<a href="${A(v)}">${A(v)}</a>` : typeof v == "object" ? `<pre>${A(JSON.stringify(v, null, 4))}</pre>` : A(v);
+    return `<dt>${A(h)}</dt><dd>${x(h, g)}</dd>`;
   }).join(`
 `)}
-</ul>`, (l = document.querySelector("#metadata")) == null || l.append(r), (f = document.querySelector("#install")) == null || f.addEventListener("click", () => {
-    window.open("textlint-worker.js", "_blank");
-  });
+</ul>`, (d = document.querySelector("#metadata")) == null || d.append(o);
 }
 export {
   St as run
