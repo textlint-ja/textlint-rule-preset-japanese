@@ -31,7 +31,7 @@
   ],
   "dependencies": {
     "@textlint-rule/textlint-rule-no-invalid-control-character": "^3.0.0",
-    "@textlint/module-interop": "^16.1.2",
+    "@textlint/module-interop": "^16.2.6",
     "textlint-rule-max-ten": "^5.0.1",
     "textlint-rule-no-double-negative-ja": "^2.0.2",
     "textlint-rule-no-doubled-conjunction": "^3.0.2",

@@ -11,7 +11,7 @@
   "license": "MIT",
   "dependencies": {
     "@textlint/website-generator": "^0.18.5",
-    "textlint": "^16.1.1",
+    "textlint": "^16.2.6",
     "textlint-rule-preset-japanese": "file:.."
   }
 }
